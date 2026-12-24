@@ -1,0 +1,16 @@
+{
+ "arm": "hyp_noclip",
+ "seed": 3,
+ "cfg": {
+  "lr": 0.0070424582260000595,
+  "weight_decay": 0.019293270967433388,
+  "head_init_mult": 1.1496769430309182,
+  "curv": 0.2388491720944288
+ },
+ "acc": 62.5,
+ "coarse_acc": 74.47999715805054,
+ "same_super_share": 31.946668028831482,
+ "train_seconds": 530.511995724999,
+ "diverged": false,
+ "final_loss": 1.0196948051452637
+}

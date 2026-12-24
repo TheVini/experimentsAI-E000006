@@ -1,0 +1,21 @@
+{
+  "title": "E000006-r2: Poincare-ball vs Euclidean classifier head on CIFAR-100 (revised version r2)",
+  "upload_type": "dataset",
+  "description": "Version 1 reported that a Poincare-ball classifier head loses 3.59 pp against a Euclidean head on CIFAR-100, with fixed curvature and clipping. We repeat it with independent tuning draws per arm at 30 epochs, three tuning seeds, and tuned curvature and clipping radius. The clipped hyperbolic head is now equivalent to the Euclidean head within +-1.0 pp (-0.44 pp, CI [-0.74, -0.15], TOST p = 0.0005), the unclipped head is 1.11 pp lower (v1 9.17 pp) and the wider Euclidean control is equivalent (-0.23 pp). Version 1 is not replicated: its deficit mostly reflected untuned geometry. The hyperbolic head still gives no gain and no more hierarchical mistakes (32.1% against 32.4% of errors inside the correct superclass). Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "hyperbolic neural networks",
+    "Poincare ball",
+    "hyperbolic multinomial logistic regression",
+    "negative results",
+    "reproducibility"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-24"
+}

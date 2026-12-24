@@ -1,0 +1,21 @@
+# E000006-r2. Equal tuning budget per arm: 12 random-search trials with INDEPENDENT draws per arm (own random stream), each trained
+# 30 epochs (same as the final runs; v1: 15). Stage 1: all 12 trials with tuning seed 1000. Stage 2: the best 3 trials of the arm
+# are re-run with tuning seeds 1001 and 1002 (each seed with its own 45k/5k split); the winner is the best mean validation accuracy.
+sampler_seed: 20261223
+n_trials: 12
+epochs_tune: 30          # 45k train / 5k validation split, one training seed (1000)
+epochs_final: 30         # full 50k train, evaluated on the 10k test set at the last epoch
+tune_seeds: [1000, 1001, 1002]
+confirm_top: 3
+batch_size: 256
+lr:            {dist: loguniform, low: 3.0e-4, high: 1.0e-2}
+weight_decay:  {dist: loguniform, low: 1.0e-5, high: 1.0e-1}
+head_init_mult: {dist: loguniform, low: 0.1,    high: 3.0}   # classifier weight std = mult / sqrt(dim)
+curv:           {dist: loguniform, low: 0.1,    high: 3.0}   # hyperbolic arms only (r2; v1 fixed c = 1)
+clip_r:         {dist: loguniform, low: 0.5,    high: 6.0}   # hyperbolic arm with clipping only (r2; v1 fixed 2.3)
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+arms:
+  euclid:      "Linear(128,64)+BN -> Linear(64,100) (baseline)"
+  hyp:         "Linear(128,64)+BN -> clip(2.3) -> expmap0 -> Poincare MLR, c = 1 (main treatment)"
+  hyp_noclip:  "ablation A1: same without feature clipping"
+  euclid_wide: "ablation A2: Euclidean head with embedding 96, closest to hyp in parameters (head: 22,276 vs 21,184; euclid 14,884)"

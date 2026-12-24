@@ -1,0 +1,15 @@
+{
+ "arm": "euclid",
+ "seed": 8,
+ "cfg": {
+  "lr": 0.007901959872418728,
+  "weight_decay": 0.028045858901441484,
+  "head_init_mult": 2.2817649577457964
+ },
+ "acc": 63.04999589920044,
+ "coarse_acc": 75.11000037193298,
+ "same_super_share": 32.63870179653168,
+ "train_seconds": 287.7754984330022,
+ "diverged": false,
+ "final_loss": 0.963293194770813
+}

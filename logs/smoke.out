@@ -1,0 +1,4 @@
+euclid {'acc': 22.540000081062317, 'coarse_acc': 36.6599977016449, 'same_super_share': 18.228763341903687, 'train_seconds': 24.028492278001067, 'diverged': False, 'final_loss': 3.134153366088867}
+hyp {'acc': 14.519999921321869, 'coarse_acc': 26.13999843597412, 'same_super_share': 13.593822717666626, 'train_seconds': 23.01579990600112, 'diverged': False, 'final_loss': 3.5693910121917725}
+hyp_noclip {'acc': 9.57999974489212, 'coarse_acc': 19.13999915122986, 'same_super_share': 10.572881996631622, 'train_seconds': 20.567700825999054, 'diverged': False, 'final_loss': 3.9232401847839355}
+euclid_wide {'acc': 25.679999589920044, 'coarse_acc': 39.85999822616577, 'same_super_share': 19.079655408859253, 'train_seconds': 10.730590805000247, 'diverged': False, 'final_loss': 2.947601318359375}

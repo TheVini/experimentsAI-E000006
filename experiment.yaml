@@ -1,0 +1,183 @@
+id: E000006-r2
+title: Poincare-ball vs Euclidean classifier head on CIFAR-100 (revised version r2)
+slug: hyperbolic-head
+status: concluded
+derived_from: E000006
+techniques:
+- hyperbolic neural networks
+- Poincare ball
+- hyperbolic multinomial logistic regression
+references:
+- title: Ganea et al. Hyperbolic Neural Networks (NeurIPS 2018)
+  url: ''
+  reason: Poincare MLR; background knowledge
+- title: Khrulkov et al. Hyperbolic Image Embeddings (arXiv:1904.02239)
+  url: https://arxiv.org/abs/1904.02239
+  reason: hyperbolic heads and clipping
+- title: Clipped Hyperbolic Classifiers Are Super-Hyperbolic Classifiers (arXiv:2107.11472)
+  url: https://arxiv.org/abs/2107.11472
+  reason: clipping and CIFAR-100 parity
+- title: Moreira et al. 2023 (arXiv:2309.10013)
+  url: https://arxiv.org/abs/2309.10013
+  reason: Euclidean matches hyperbolic in few-shot
+- title: 'Non-Euclidean Geometries for Prototype-Based Image Classification: a Reality Check (CEUR Vol-4152 paper 94)'
+  url: https://ceur-ws.org/Vol-4152/paper94.pdf
+  reason: fair geometry comparison; results not read
+- title: Flattening the Parent Bias (arXiv:2404.03778)
+  url: https://arxiv.org/abs/2404.03778
+  reason: hyperbolic hierarchical segmentation
+- title: Bdeir et al. Fully Hyperbolic CNNs (arXiv:2303.15919); survey arXiv:2305.06611
+  url: https://arxiv.org/abs/2303.15919
+  reason: newer hyperbolic CNNs, survey
+- title: Shimizu et al. Hyperbolic Neural Networks++ (2021)
+  url: ''
+  reason: background knowledge
+- title: Krizhevsky. Learning Multiple Layers of Features from Tiny Images (2009)
+  url: https://www.cs.toronto.edu/~kriz/cifar.html
+  reason: CIFAR-100
+- title: Guo et al. Clipped Hyperbolic Classifiers Are Super-Hyperbolic Classifiers (CVPR 2022, arXiv:2107.11472)
+  url: https://arxiv.org/abs/2107.11472
+  reason: reports clipped hyperbolic classifiers on par with Euclidean on CIFAR-100; found again in the 2026-12-24 search
+- title: Garg et al. Learning Hierarchy Aware Features for Reducing Mistake Severity (ECCV 2022, arXiv:2207.12646)
+  url: https://arxiv.org/abs/2207.12646
+  reason: mistake severity on CIFAR-100 without hyperbolic space; found in the 2026-12-24 search
+fields:
+- image classification
+- geometric deep learning
+hypothesis:
+  h1: 'Version 1 holds under a stricter protocol: the clipped Poincare-ball head (with tuned curvature and radius) differs
+    from the Euclidean head by at least 1.0 pp CIFAR-100 test accuracy (v1: 3.6 pp worse), and the wider Euclidean head is
+    equivalent (v1: +0.07 pp).'
+  h0: A difference beyond 1.0 pp is rejected only if TOST at alpha 0.05 (margin 1.0 pp) shows equivalence; otherwise inconclusive.
+  preregistered_on: '2026-12-23'
+  preregistered_commit: dab3929
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- hyperbolic neural networks
+- Poincare ball
+- hyperbolic multinomial logistic regression
+- negative results
+- reproducibility
+revision_of:
+  experiment: E000006
+  reason: The geometry hyperparameters (curvature, radius, optimizer) were not tuned, so the negative result may reflect missing
+    tuning; E000017 already shows equivalence once both heads are tuned equally.
+pros:
+- With curvature and clipping radius tuned, the clipped Poincare head is equivalent to the Euclidean head within 1.0 pp (-0.44
+  pp), so the v1 deficit of 3.59 pp does not reflect the geometry
+- The unclipped head deficit shrinks from 9.17 pp to 1.11 pp once curvature is tuned
+- A wider Euclidean head with similar head parameters is equivalent to the baseline in both versions (control)
+cons:
+- 'No accuracy gain from the hyperbolic head: it stays 0.44 pp below the Euclidean head (Holm-significant but inside the margin)'
+- The hyperbolic arms tune more hyperparameters (5 and 4) than the Euclidean ones (3), a bias that favors the hyperbolic head
+- 'The head does not make mistakes more hierarchical: share of errors inside the correct superclass 32.1% against 32.4%'
+- Plain AdamW, no Riemannian optimizer; one small CNN trunk on one dataset
+potential_benefits: Shows that a hyperbolic head should be compared only after tuning its curvature and clipping radius; saves
+  effort when a Euclidean head is the default
+conclusion: 'Version 1 is NOT replicated: with curvature and clipping radius tuned (independent draws, 30-epoch tuning, 3
+  tuning seeds), the clipped Poincare head is equivalent to the Euclidean head within +-1.0 pp (-0.44 pp, CI [-0.74, -0.15],
+  TOST p = 0.0005), where v1 found it 3.59 pp worse. The wider Euclidean head is again equivalent (-0.23 pp). The head without
+  clipping is 1.11 pp worse (v1 9.17 pp), so most of the v1 deficit was missing tuning of the geometry, not hyperbolic geometry
+  itself.'
+abstract: 'Version 1 reported that a Poincare-ball classifier head loses 3.59 pp against a Euclidean head on CIFAR-100, with
+  fixed curvature and clipping. We repeat it with independent tuning draws per arm at 30 epochs, three tuning seeds, and tuned
+  curvature and clipping radius. The clipped hyperbolic head is now equivalent to the Euclidean head within +-1.0 pp (-0.44
+  pp, CI [-0.74, -0.15], TOST p = 0.0005), the unclipped head is 1.11 pp lower (v1 9.17 pp) and the wider Euclidean control
+  is equivalent (-0.23 pp). Version 1 is not replicated: its deficit mostly reflected untuned geometry. The hyperbolic head
+  still gives no gain and no more hierarchical mistakes (32.1% against 32.4% of errors inside the correct superclass).'
+concluded_on: '2026-12-24'
+findings:
+- id: F-101
+  kind: 'null'
+  statement: 'With curvature c and clipping radius tuned (independent draws, 30-epoch tuning, 3 tuning seeds), the clipped
+    Poincare MLR head is equivalent to the Euclidean linear head on CIFAR-100 within +-1.0 pp: -0.44 pp (95% CI [-0.74, -0.15],
+    d = -1.40, Holm p = 0.011; TOST p = 0.0005); v1 found -3.59 pp with fixed c = 1 and radius 2.3. Selected c = 0.36 and
+    radius 2.1.'
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-016
+- id: F-102
+  kind: negative
+  statement: Without feature clipping the hyperbolic head (curvature tuned) loses 1.11 pp against the Euclidean head (95%
+    CI [-1.47, -0.76], d = -2.96, Holm p < 1e-4, not equivalent), against 9.17 pp in v1; tuning is still fragile (median validation
+    accuracy 48.3% against 61.0% best).
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-017
+- id: F-103
+  kind: 'null'
+  statement: 'A wider Euclidean head with parameters close to the hyperbolic head is again equivalent to the baseline: -0.23
+    pp (95% CI [-0.60, +0.14], TOST p = 0.0002), against +0.07 pp in v1; the hyperbolic head''s mistakes are not more hierarchical
+    (32.1% of errors inside the correct superclass against 32.4%).'
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-018
+ers:
+  conclusion:
+    date: '2026-12-24'
+    N: 1.5
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.0
+    justification:
+      N: Clipped hyperbolic classifiers on par with Euclidean on CIFAR-100 are already reported (Guo et al. 2022); the 2026-12-24
+        searches (snippet-level) found follow-ups with equal tuning grids for curvature and radius but none that also tunes
+        the Euclidean head with an equal budget, so the contribution is an equal-tuning replication that overturns an untuned
+        deficit.
+      E: '10 seeds per arm, four arms, 12 independent tuning trials per arm at 30 epochs with 3 tuning seeds, Holm over 3
+        and TOST margin 1.0 pp; the clipped hyperbolic head is equivalent to Euclidean (-0.44 pp, CI [-0.74, -0.15], TOST
+        p = 0.0005) and v1 is not replicated (its -3.59 pp was not reproduced); the wider Euclidean control is equivalent
+        (-0.23 pp) and the unclipped head is 1.11 pp worse (d = -2.96). Limits: one small trunk, one dataset, plain AdamW,
+        hyperbolic arms tune more hyperparameters.'
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit dab3929), CIFAR-100 from torchvision;
+        about 15 h of summed run time on one consumer GPU shared with other jobs; one-command script, but not run from a clean
+        clone and not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept on a small CNN.'
+      A: 'Practical rule: do not conclude against a hyperbolic head without tuning its curvature and clipping radius, and
+        do not expect an accuracy gain from it on CIFAR-100 with a small CNN (it stays 0.44 pp below Euclidean); directly
+        usable as a baseline-fairness check, limit: no Riemannian optimizer.'
+      C: Hyperbolic neural networks remain active, with new Lorentz and Klein variants in 2026 preprints.
+    search_queries:
+    - hyperbolic Poincare classifier head versus Euclidean head tuned curvature clipping radius CIFAR-100 fair comparison
+    - hyperbolic embeddings hierarchical labels CIFAR-100 superclass mistake severity Euclidean baseline no gain
+  last_commit:
+    date: '2026-12-24'
+    N: 1.5
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.0
+    justification:
+      N: Clipped hyperbolic classifiers on par with Euclidean on CIFAR-100 are already reported (Guo et al. 2022); the 2026-12-24
+        searches (snippet-level) found follow-ups with equal tuning grids for curvature and radius but none that also tunes
+        the Euclidean head with an equal budget, so the contribution is an equal-tuning replication that overturns an untuned
+        deficit.
+      E: '10 seeds per arm, four arms, 12 independent tuning trials per arm at 30 epochs with 3 tuning seeds, Holm over 3
+        and TOST margin 1.0 pp; the clipped hyperbolic head is equivalent to Euclidean (-0.44 pp, CI [-0.74, -0.15], TOST
+        p = 0.0005) and v1 is not replicated (its -3.59 pp was not reproduced); the wider Euclidean control is equivalent
+        (-0.23 pp) and the unclipped head is 1.11 pp worse (d = -2.96). Limits: one small trunk, one dataset, plain AdamW,
+        hyperbolic arms tune more hyperparameters.'
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit dab3929), CIFAR-100 from torchvision;
+        about 15 h of summed run time on one consumer GPU shared with other jobs; one-command script, but not run from a clean
+        clone and not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept on a small CNN.'
+      A: 'Practical rule: do not conclude against a hyperbolic head without tuning its curvature and clipping radius, and
+        do not expect an accuracy gain from it on CIFAR-100 with a small CNN (it stays 0.44 pp below Euclidean); directly
+        usable as a baseline-fairness check, limit: no Riemannian optimizer.'
+      C: Hyperbolic neural networks remain active, with new Lorentz and Klein variants in 2026 preprints.
+    search_queries:
+    - hyperbolic Poincare classifier head versus Euclidean head tuned curvature clipping radius CIFAR-100 fair comparison
+    - hyperbolic embeddings hierarchical labels CIFAR-100 superclass mistake severity Euclidean baseline no gain
